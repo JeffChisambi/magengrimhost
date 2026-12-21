@@ -3,572 +3,366 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magengrim Host — Client Area</title>
-  <meta name="description" content="Magengrim Host client area — manage your Hostinger hosting packages, domains, invoices and support tickets." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><path d='M16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='%23fff'/></svg>" />
+  <title>FLUX — Node Dashboard</title>
+  <meta name="description" content="FLUX node dashboard — your nodes, rewards, resources and compute at a glance." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2.8 27 9.1v13.8L16 29.2 5 22.9V9.1z' fill='%23fff'/><rect x='11.2' y='13' width='3.6' height='4.6' rx='1.2' fill='%230a0a0b'/><rect x='17.2' y='13' width='3.6' height='4.6' rx='1.2' fill='%230a0a0b'/><path d='M13.2 20.6h5.6' stroke='%230a0a0b' stroke-width='1.8' stroke-linecap='round'/></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- ============ SVG symbol library ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <path d="M16 2.8 27 9.1v13.8L16 29.2 5 22.9V9.1z" fill="currentColor"/>
+      <rect x="11.2" y="13" width="3.6" height="4.6" rx="1.2" fill="#0d0d0f"/>
+      <rect x="17.2" y="13" width="3.6" height="4.6" rx="1.2" fill="#0d0d0f"/>
+      <path d="M13.2 20.6h5.6" stroke="#0d0d0f" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-seal" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="24.5" fill="none" stroke="#43434b" stroke-width="6" stroke-dasharray="3 4.4"/>
+      <circle cx="32" cy="32" r="17" fill="#131316" stroke="#34343b"/>
+      <circle cx="32" cy="32" r="10.5" fill="none" stroke="#4a4a53" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="4.5" fill="#27272d"/>
+    </symbol>
+  </svg>
+
   <div class="app">
 
-    <!-- ============ Sidebar overlay (mobile) ============ -->
-    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
-
     <!-- ============ Sidebar ============ -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="30" height="30">
-            <path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z" fill="#0a0a0a"/>
-            <path d="M16 8.5 22.5 12v7L16 22.5 9.5 19v-7z" fill="#ffffff"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Magengrim<span class="brand-dot">.</span></span>
-          <span class="brand-tag">Authorized Hostinger Reseller</span>
-        </span>
-        <button class="rail-toggle" id="railToggle" aria-label="Collapse sidebar" title="Collapse sidebar">
-          <svg viewBox="0 0 24 24"><polyline points="10 6 4 12 10 18"/><polyline points="14 6 20 12 14 18"/></svg>
-        </button>
-        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
-      </div>
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 32 32"><use href="#i-logo"/></svg>
+        <span class="brand-word">FLUX</span>
+      </a>
 
-      <nav class="nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li>
-            <a href="#" class="nav-item is-active" aria-current="page">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-              <span class="nav-txt">Client Area</span>
-            </a>
-          </li>
-        </ul>
+      <nav class="side-nav" aria-label="Primary">
+        <a href="#" class="side-link is-active">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9.5 21.5v-7h5v7"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="side-link">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+          <span>Your Nodes</span>
+        </a>
+        <a href="#" class="side-link">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+          <span>Network</span>
+        </a>
 
-        <p class="nav-label">Main</p>
-        <ul class="nav-list">
-          <li>
-            <button class="nav-item has-sub" id="servicesToggle" aria-expanded="false">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-              <span class="nav-txt">Services</span>
-              <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <ul class="subnav" id="servicesSub">
-              <li><a href="#services" class="subnav-link is-active">Web Hosting</a></li>
-              <li><a href="#services" class="subnav-link">Cloud Hosting</a></li>
-              <li><a href="#services" class="subnav-link">VPS Hosting</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="#" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span class="nav-txt">Domains</span>
-            </a>
-          </li>
-          <li>
-            <a href="#invoices" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-              <span class="nav-txt">Invoices</span>
-            </a>
-          </li>
-          <li>
-            <a href="#tickets" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span class="nav-txt">Support Tickets</span>
-            </a>
-          </li>
-        </ul>
+        <p class="side-label">Ecosystem</p>
 
-        <p class="nav-label">Account</p>
-        <ul class="nav-list">
-          <li>
-            <a href="#" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span class="nav-txt">Account Details</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span class="nav-txt">Security</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              <span class="nav-txt">Billing</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-item">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span class="nav-txt">Affiliates</span>
-            </a>
-          </li>
-        </ul>
+        <a href="#" class="side-link">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+          <span>Apps</span>
+        </a>
+        <a href="#" class="side-link">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span>Marketplace</span>
+        </a>
+        <a href="#" class="side-link">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>XDAO</span>
+        </a>
       </nav>
 
-      <div class="sidebar-bottom">
-
-      <!-- Help card -->
-      <div class="help-card">
-        <div class="help-art" aria-hidden="true">
-          <svg viewBox="0 0 140 110" width="130" height="102">
-            <!-- floating cubes -->
-            <g stroke="#111" stroke-width="2" stroke-linejoin="round">
-              <polygon points="20,34 30,39 20,44 10,39" fill="#fff"/>
-              <polygon points="10,39 20,44 20,52 10,47" fill="#d4d4d4"/>
-              <polygon points="30,39 20,44 20,52 30,47" fill="#a3a3a3"/>
-              <polygon points="122,58 132,63 122,68 112,63" fill="#fff"/>
-              <polygon points="112,63 122,68 122,76 112,71" fill="#d4d4d4"/>
-              <polygon points="132,63 122,68 122,76 132,71" fill="#a3a3a3"/>
-              <polygon points="116,20 124,24 116,28 108,24" fill="#fff"/>
-              <polygon points="108,24 116,28 116,34 108,30" fill="#d4d4d4"/>
-              <polygon points="124,24 116,28 116,34 124,30" fill="#a3a3a3"/>
-            </g>
-            <!-- antenna -->
-            <line x1="70" y1="16" x2="70" y2="24" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="70" cy="13" r="4.5" fill="#111"/>
-            <!-- head -->
-            <rect x="42" y="24" width="56" height="42" rx="15" fill="#fff" stroke="#111" stroke-width="3"/>
-            <circle cx="58" cy="43" r="6" fill="#111"/>
-            <circle cx="82" cy="43" r="6" fill="#111"/>
-            <circle cx="60" cy="41" r="2" fill="#fff"/>
-            <circle cx="84" cy="41" r="2" fill="#fff"/>
-            <path d="M62 55 q8 7 16 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <!-- body -->
-            <rect x="50" y="70" width="40" height="28" rx="9" fill="#e5e5e5" stroke="#111" stroke-width="3"/>
-            <rect x="60" y="77" width="20" height="8" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
-            <!-- arms -->
-            <path d="M50 76 q-12 4 -14 14" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <path d="M90 76 q12 4 14 14" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <!-- legs -->
-            <line x1="62" y1="98" x2="62" y2="106" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <line x1="78" y1="98" x2="78" y2="106" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h4>Need Help?</h4>
-        <p>We're here for you 24/7</p>
-        <a href="#tickets" class="btn-contact">
-          Contact Support
-          <svg class="chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="side-tiles">
+        <a href="#" class="tile">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+          <span>Deploy</span>
+        </a>
+        <a href="#" class="tile">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><text x="12" y="15.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" stroke="none" font-family="Arial, sans-serif">W</text></svg>
+          <span>WordPress</span>
+        </a>
+        <a href="#" class="tile">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg>
+          <span>Flux Drive</span>
         </a>
       </div>
-
-      <!-- User -->
-      <div class="user-block">
-        <span class="avatar">Y</span>
-        <span class="user-info">
-          <strong>Your Name</strong>
-          <small>test@hoster.com</small>
-        </span>
-        <div class="user-menu-wrap">
-          <button class="icon-btn ghost" id="userMenuBtn" aria-label="Account menu">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-          </button>
-          <div class="dropdown user-dropdown" id="userDropdown" hidden>
-            <a href="#">Account Settings</a>
-            <a href="#">Order New Service</a>
-            <a href="#" class="danger">Sign Out</a>
-          </div>
-        </div>
-      </div>
-      </div><!-- /.sidebar-bottom -->
     </aside>
 
     <!-- ============ Main ============ -->
     <main class="main">
+      <div class="layout">
 
-      <!-- Topbar -->
-      <header class="topbar">
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
-          <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <!-- ===== Content column ===== -->
+        <div class="content">
 
-        <div class="welcome">
-          <h1>Welcome back, Your Name <span class="wave" aria-hidden="true">👋</span></h1>
-          <p>Here's what's happening with your account today.</p>
-        </div>
+          <!-- Your Nodes -->
+          <section class="card">
+            <header class="card-top">
+              <h1>Your Nodes</h1>
+              <button class="help-chip" data-toast="Support will be with you shortly — demo">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+                Need help?
+              </button>
+            </header>
 
-        <div class="topbar-actions">
-          <div class="search">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search" />
-          </div>
+            <div class="nodes-summary">
+              <div class="nodes-emblem">
+                <svg viewBox="0 0 72 86" width="72" height="86" aria-hidden="true">
+                  <g stroke="#101013" stroke-width="1.4" stroke-linejoin="round">
+                    <g>
+                      <polygon points="36,42 64,56 36,70 8,56" fill="#e6e6ea"/>
+                      <polygon points="8,56 36,70 36,77 8,63" fill="#a6a6ae"/>
+                      <polygon points="64,56 36,70 36,77 64,63" fill="#7c7c85"/>
+                    </g>
+                    <g>
+                      <polygon points="36,31 64,45 36,59 8,45" fill="#e6e6ea"/>
+                      <polygon points="8,45 36,59 36,66 8,52" fill="#a6a6ae"/>
+                      <polygon points="64,45 36,59 36,66 64,52" fill="#7c7c85"/>
+                    </g>
+                    <g>
+                      <polygon points="36,20 64,34 36,48 8,34" fill="#ececf0"/>
+                      <polygon points="8,34 36,48 36,55 8,41" fill="#a6a6ae"/>
+                      <polygon points="64,34 36,48 36,55 64,41" fill="#7c7c85"/>
+                    </g>
+                    <g>
+                      <polygon points="36,9 64,23 36,37 8,23" fill="#f2f2f5"/>
+                      <polygon points="8,23 36,37 36,44 8,30" fill="#b2b2ba"/>
+                      <polygon points="64,23 36,37 36,44 64,30" fill="#85858e"/>
+                    </g>
+                  </g>
+                </svg>
+                <span class="emblem-badge">2</span>
+              </div>
 
-          <button class="icon-btn" aria-label="Language">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </button>
-
-          <button class="icon-btn" aria-label="History">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </button>
-
-          <div class="bell-wrap">
-            <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="badge" id="bellBadge">2</span>
-            </button>
-            <div class="dropdown notif-dropdown" id="notifDropdown" hidden>
-              <div class="dropdown-head">Notifications</div>
-              <a href="#invoices" class="notif-item">
-                <span class="notif-dot"></span>
-                <span><strong>Invoice #3</strong> is due on 29/06/2026 — $14.49 USD</span>
-              </a>
-              <a href="#tickets" class="notif-item">
-                <span class="notif-dot"></span>
-                <span>Ticket <strong>#GX-765063</strong> received a reply from support</span>
-              </a>
+              <div class="sum-item">
+                <span class="sum-label">Total Flux Rewards</span>
+                <span class="sum-value">+730 <i>Flux</i></span>
+              </div>
+              <div class="sum-item">
+                <span class="sum-label">Flux Token Rewards</span>
+                <span class="sum-value">+127 <i>Flux/PA</i></span>
+              </div>
+              <div class="sum-item sum-right">
+                <span class="sum-label">Total Collateral</span>
+                <span class="sum-value">52.500 <i>Flux</i></span>
+              </div>
             </div>
-          </div>
 
-          <button class="icon-btn" aria-label="Cart">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          </button>
-        </div>
-      </header>
+            <div class="node-list">
+              <div class="node-item">
+                <div class="node-info">
+                  <span class="node-title">
+                    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+                    Stratus
+                  </span>
+                  <span class="node-ping">Ping: 8.1 ms</span>
+                </div>
+                <div class="node-meta">
+                  <span class="ip-chip"><span class="pulse"></span>148.113.136.230</span>
+                  <span class="node-gains">
+                    <span class="gain"><svg class="tri" viewBox="0 0 14 14"><path d="M7 3.2 12.4 11.4H1.6z"/></svg>+276 Flux</span>
+                    <em>+128 Flux/Token</em>
+                  </span>
+                </div>
+              </div>
 
-      <!-- Stats -->
-      <section class="stats" aria-label="Account overview">
-        <article class="stat-card">
-          <div class="stat-body">
-            <div class="stat-head">
-              <span class="stat-icon">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-              </span>
-              <h3>Services</h3>
+              <div class="node-item">
+                <div class="node-info">
+                  <span class="node-title">
+                    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+                    Nimbus
+                  </span>
+                  <span class="node-ping">Ping: 8.1 ms</span>
+                </div>
+                <div class="node-meta">
+                  <span class="ip-chip"><span class="pulse"></span>167.162.25.187</span>
+                  <span class="node-gains">
+                    <span class="gain"><svg class="tri" viewBox="0 0 14 14"><path d="M7 3.2 12.4 11.4H1.6z"/></svg>+118 Flux</span>
+                    <em>+57 Flux/Token</em>
+                  </span>
+                </div>
+              </div>
             </div>
-            <div class="stat-number">3</div>
-            <p class="stat-sub">3 Active Services</p>
-          </div>
-          <div class="stat-art" aria-hidden="true">
-            <svg viewBox="0 0 140 110" width="128" height="100">
-              <g stroke="#111" stroke-width="2.5" stroke-linejoin="round">
-                <!-- right bottom box -->
-                <polygon points="94,48 120,61 94,74 68,61" fill="#ffffff"/>
-                <polygon points="68,61 94,74 94,96 68,83" fill="#e5e5e5"/>
-                <polygon points="120,61 94,74 94,96 120,83" fill="#bdbdbd"/>
-                <!-- left bottom box -->
-                <polygon points="46,48 72,61 46,74 20,61" fill="#ffffff"/>
-                <polygon points="20,61 46,74 46,96 20,83" fill="#e5e5e5"/>
-                <polygon points="72,61 46,74 46,96 72,83" fill="#bdbdbd"/>
-                <!-- top box -->
-                <polygon points="70,10 100,25 70,40 40,25" fill="#ffffff"/>
-                <polygon points="40,25 70,40 70,64 40,49" fill="#e5e5e5"/>
-                <polygon points="100,25 70,40 70,64 100,49" fill="#bdbdbd"/>
-                <!-- tape -->
-                <line x1="70" y1="40" x2="70" y2="64" stroke-width="2"/>
-                <line x1="70" y1="10" x2="70" y2="25" stroke-width="2"/>
-              </g>
-            </svg>
-          </div>
-        </article>
+          </section>
 
-        <article class="stat-card">
-          <div class="stat-body">
-            <div class="stat-head">
-              <span class="stat-icon">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </span>
-              <h3>Invoices Due</h3>
-            </div>
-            <div class="stat-number">1</div>
-            <p class="stat-sub">1 Unpaid Invoice</p>
-          </div>
-          <div class="stat-art" aria-hidden="true">
-            <svg viewBox="0 0 140 110" width="128" height="100">
-              <g transform="rotate(-7 70 55)">
-                <rect x="38" y="14" width="62" height="82" rx="9" fill="#ffffff" stroke="#111" stroke-width="2.5"/>
-                <line x1="50" y1="34" x2="88" y2="34" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-                <line x1="50" y1="46" x2="88" y2="46" stroke="#c9c9c9" stroke-width="3" stroke-linecap="round"/>
-                <line x1="50" y1="58" x2="78" y2="58" stroke="#c9c9c9" stroke-width="3" stroke-linecap="round"/>
-                <line x1="50" y1="70" x2="84" y2="70" stroke="#c9c9c9" stroke-width="3" stroke-linecap="round"/>
-              </g>
-              <circle cx="104" cy="78" r="19" fill="#111"/>
-              <rect x="102.4" y="69" width="3.2" height="12" rx="1.6" fill="#fff"/>
-              <circle cx="104" cy="85.5" r="2.2" fill="#fff"/>
-            </svg>
-          </div>
-        </article>
+          <!-- Bottom row -->
+          <div class="content-row">
 
-        <article class="stat-card">
-          <div class="stat-body">
-            <div class="stat-head">
-              <span class="stat-icon">
-                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <h3>Domains</h3>
-            </div>
-            <div class="stat-number">2</div>
-            <p class="stat-sub">2 Registered Domains</p>
-          </div>
-          <div class="stat-art" aria-hidden="true">
-            <svg viewBox="0 0 140 110" width="128" height="100">
-              <circle cx="70" cy="50" r="38" fill="#f1f1f1" stroke="#111" stroke-width="2.5"/>
-              <ellipse cx="70" cy="50" rx="16" ry="38" fill="none" stroke="#111" stroke-width="2"/>
-              <line x1="32" y1="50" x2="108" y2="50" stroke="#111" stroke-width="2"/>
-              <path d="M39 30 Q70 42 101 30" fill="none" stroke="#111" stroke-width="2"/>
-              <path d="M39 70 Q70 58 101 70" fill="none" stroke="#111" stroke-width="2"/>
-              <rect x="43" y="84" width="54" height="18" rx="9" fill="#111"/>
-              <text x="70" y="96.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="Arial, sans-serif" letter-spacing="1">www</text>
-            </svg>
-          </div>
-        </article>
+            <!-- Node Utilization -->
+            <section class="card">
+              <header class="card-head">
+                <svg class="seal" viewBox="0 0 64 64"><use href="#i-seal"/></svg>
+                <div>
+                  <h3>Node Utilization</h3>
+                  <p>Resources and usage of your nodes</p>
+                </div>
+              </header>
 
-        <article class="stat-card">
-          <div class="stat-body">
-            <div class="stat-head">
-              <span class="stat-icon">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-              </span>
-              <h3>Support Tickets</h3>
-            </div>
-            <div class="stat-number">3</div>
-            <p class="stat-sub">3 Open Tickets</p>
-          </div>
-          <div class="stat-art" aria-hidden="true">
-            <svg viewBox="0 0 140 110" width="128" height="100">
-              <path d="M34 68 V58 a36 36 0 0 1 72 0 v10" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-              <rect x="22" y="64" width="22" height="34" rx="10" fill="#e5e5e5" stroke="#111" stroke-width="3"/>
-              <rect x="96" y="64" width="22" height="34" rx="10" fill="#bdbdbd" stroke="#111" stroke-width="3"/>
-              <path d="M107 98 q0 8 -10 8 H86" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="82" cy="106" r="4.5" fill="#111"/>
-            </svg>
-          </div>
-        </article>
-      </section>
+              <div class="util-stage">
+                <svg class="util-circle" viewBox="0 0 260 260" aria-hidden="true">
+                  <defs>
+                    <filter id="dotGlow" x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="5"/>
+                    </filter>
+                  </defs>
+                  <circle cx="130" cy="130" r="118" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1.6"/>
+                  <circle cx="52" cy="41.5" r="9" fill="#ffffff" opacity="0.55" filter="url(#dotGlow)"/>
+                  <circle cx="52" cy="41.5" r="4.6" fill="#ffffff"/>
+                </svg>
+                <div class="util-num" data-count="13.5" data-prefix="%">%13.5</div>
+                <div class="util-sub">by 13 apps</div>
+              </div>
 
-      <!-- My Services -->
-      <section class="panel" id="services">
-        <div class="panel-head">
-          <div>
-            <h2>My Services</h2>
-            <p>Manage and view all your active services.</p>
-          </div>
-          <a href="#" class="btn-outline">
-            View All
-            <svg class="chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table" id="servicesTable">
-            <thead>
-              <tr>
-                <th class="sortable" data-col="0" data-type="text">Product/Service <span class="sort-ico">↕</span></th>
-                <th class="sortable" data-col="1" data-type="text">Domain <span class="sort-ico">↕</span></th>
-                <th class="sortable" data-col="2" data-type="text">Status <span class="sort-ico">↕</span></th>
-                <th class="sortable" data-col="3" data-type="date">Next Due Date <span class="sort-ico">↕</span></th>
-                <th class="actions-col">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="service-cell">
-                    <span class="service-ico">
-                      <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-                    </span>
-                    <span class="service-name">
-                      <strong>Premium Web Hosting</strong>
-                      <small>Web Hosting</small>
-                    </span>
+              <div class="util-grid">
+                <div class="ring-stat">
+                  <svg class="ring" viewBox="0 0 48 48">
+                    <circle class="ring-track" cx="24" cy="24" r="19"/>
+                    <circle class="ring-prog" cx="24" cy="24" r="19" data-p="0.667" transform="rotate(-90 24 24)"/>
+                  </svg>
+                  <span class="ring-val">12</span>
+                  <div class="ring-text">
+                    <strong><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>CPU</strong>
+                    <small>Total: 18 cores</small>
                   </div>
-                </td>
-                <td class="mono">mydomain.com</td>
-                <td><span class="status"><span class="status-dot"></span>Active</span></td>
-                <td>
-                  <div class="due-cell"><strong>29/06/2026</strong><small>Next renewal</small></div>
-                </td>
-                <td class="actions-cell">
-                  <button class="icon-btn ghost row-menu-btn" aria-label="Row actions">
-                    <svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="service-cell">
-                    <span class="service-ico">
-                      <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-                    </span>
-                    <span class="service-name">
-                      <strong>Business Web Hosting</strong>
-                      <small>Web Hosting</small>
-                    </span>
+                </div>
+
+                <div class="ring-stat">
+                  <svg class="ring" viewBox="0 0 48 48">
+                    <circle class="ring-track" cx="24" cy="24" r="19"/>
+                    <circle class="ring-prog" cx="24" cy="24" r="19" data-p="0.75" transform="rotate(-90 24 24)"/>
+                  </svg>
+                  <span class="ring-val">30</span>
+                  <div class="ring-text">
+                    <strong><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="2"/><path d="M7 17.5v2M11 17.5v2M15 17.5v2M19 17.5v2M7 6.5v-2M11 6.5v-2M15 6.5v-2M19 6.5v-2"/></svg>Ram</strong>
+                    <small>Total: 40GB</small>
                   </div>
-                </td>
-                <td class="mono">mynewdomain.com</td>
-                <td><span class="status"><span class="status-dot"></span>Active</span></td>
-                <td>
-                  <div class="due-cell"><strong>29/06/2026</strong><small>Next renewal</small></div>
-                </td>
-                <td class="actions-cell">
-                  <button class="icon-btn ghost row-menu-btn" aria-label="Row actions">
-                    <svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="service-cell">
-                    <span class="service-ico">
-                      <svg class="ico" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-                    </span>
-                    <span class="service-name">
-                      <strong>Cloud Startup</strong>
-                      <small>Cloud Hosting</small>
-                    </span>
+                </div>
+
+                <div class="ring-stat">
+                  <svg class="ring" viewBox="0 0 48 48">
+                    <circle class="ring-track" cx="24" cy="24" r="19"/>
+                    <circle class="ring-prog" cx="24" cy="24" r="19" data-p="0.77" transform="rotate(-90 24 24)"/>
+                  </svg>
+                  <span class="ring-val">47</span>
+                  <div class="ring-text">
+                    <strong><svg class="ico" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg>HDD</strong>
+                    <small>Total: 61TB</small>
                   </div>
-                </td>
-                <td class="mono">mynewdomainregistration.com</td>
-                <td><span class="status"><span class="status-dot"></span>Active</span></td>
-                <td>
-                  <div class="due-cell"><strong>29/05/2026</strong><small>Next renewal</small></div>
-                </td>
-                <td class="actions-cell">
-                  <button class="icon-btn ghost row-menu-btn" aria-label="Row actions">
-                    <svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                </div>
+              </div>
+            </section>
 
-        <div class="panel-foot">
-          <span id="servicesCount">Showing 1 to 3 of 3 services</span>
-          <div class="pager">
-            <button class="page-btn" disabled aria-label="Previous page">
-              <svg class="chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button class="page-btn is-current">1</button>
-            <button class="page-btn" disabled aria-label="Next page">
-              <svg class="chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+            <!-- Rewards -->
+            <section class="card">
+              <header class="card-head">
+                <svg class="seal" viewBox="0 0 64 64"><use href="#i-seal"/></svg>
+                <div>
+                  <h3>Rewards</h3>
+                  <p>Current rewards distribution</p>
+                </div>
+              </header>
+
+              <div class="tabs" role="tablist">
+                <button class="tab is-active" role="tab" aria-selected="true" data-tier="cumulus">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11.5 3.9 3.9 0 0 1 17.5 19z"/></svg>
+                  Cumulus
+                </button>
+                <button class="tab" role="tab" aria-selected="false" data-tier="nimbus">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 16H7a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 8.5 3.9 3.9 0 0 1 17.5 16z"/><path d="M8 19l-1 2M13 19l-1 2M18 19l-1 2"/></svg>
+                  Nimbus
+                </button>
+                <button class="tab" role="tab" aria-selected="false" data-tier="stratus">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 17H7a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 9.5 3.9 3.9 0 0 1 17.5 17z"/><path d="M5 20h14"/></svg>
+                  Stratus
+                </button>
+              </div>
+
+              <div class="reward-table">
+                <div class="reward-row">
+                  <span class="reward-label">Per Day</span>
+                  <span class="reward-val"><b data-k="day-flux">0.37 Flux</b> <i data-k="day-token">+ 0.26 Flux Tokens</i></span>
+                </div>
+                <div class="reward-row">
+                  <span class="reward-label">Per Week</span>
+                  <span class="reward-val"><b data-k="week-flux">0.37 Flux</b> <i data-k="week-token">+ 0.26 Flux Tokens</i></span>
+                </div>
+                <div class="reward-row">
+                  <span class="reward-label">Monthly Total</span>
+                  <span class="reward-val"><b data-k="month-flux">11.34 Flux</b> <i data-k="month-token">+ 7.94 Flux Tokens</i></span>
+                </div>
+              </div>
+
+              <div class="reward-cta">
+                <p>Run a node in Flux network</p>
+                <button class="btn-deploy" data-toast="Deploy Node — demo action">
+                  Deploy Node
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
 
-      <!-- Bottom grid -->
-      <section class="bottom-grid">
-        <!-- Invoices -->
-        <div class="panel" id="invoices">
-          <div class="panel-head">
-            <div>
-              <h2>My Invoices</h2>
-              <p>View and manage your invoices.</p>
+        <!-- ===== Right rail ===== -->
+        <div class="rail">
+
+          <!-- Flux Node Count -->
+          <section class="card">
+            <h3 class="rail-title">Flux Node Count</h3>
+            <div class="chart-stage">
+              <div class="chart-tip">14.3K</div>
+              <div class="chart-line"></div>
+              <svg class="chart" viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,66 C18,62 30,52 48,48 C66,44 78,52 100,52 C122,52 132,38 154,38 C176,38 190,52 210,54 C230,56 256,48 280,42"
+                      fill="none" stroke="#f5f5f7" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="chart-dot"></span>
+              <div class="days">
+                <span>Mon</span><span>Tue</span><span class="is-active">Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
             </div>
-            <a href="#" class="btn-outline">
-              View All
-              <svg class="chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-            </a>
-          </div>
+          </section>
 
-          <ul class="item-list" id="invoiceList">
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>3</strong>
-                <small>29/06/2026</small>
-              </span>
-              <span class="item-side">
-                <strong>$14.49 USD</strong>
-                <span class="pill pill-solid">Unpaid</span>
-              </span>
-            </li>
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>1</strong>
-                <small>29/06/2026</small>
-              </span>
-              <span class="item-side">
-                <strong>$14.49 USD</strong>
-                <span class="pill">Paid</span>
-              </span>
-            </li>
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>2</strong>
-                <small>29/05/2026</small>
-              </span>
-              <span class="item-side">
-                <strong>$4.49 USD</strong>
-                <span class="pill">Paid</span>
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Support Tickets -->
-        <div class="panel" id="tickets">
-          <div class="panel-head">
-            <div>
-              <h2>Support Tickets</h2>
-              <p>Get help from our support team.</p>
+          <!-- Resources -->
+          <section class="card">
+            <h3 class="rail-title">Resources</h3>
+            <p class="rail-sub">Flux total computing power</p>
+            <div class="res-body">
+              <svg class="seal seal-lg" viewBox="0 0 64 64"><use href="#i-seal"/></svg>
+              <div class="gauge">
+                <svg viewBox="0 0 140 140">
+                  <defs>
+                    <path id="gaugeArc" d="M32.3,43.6 A46,46 0 0 1 107.7,43.6" fill="none"/>
+                  </defs>
+                  <circle cx="70" cy="70" r="62" fill="none" stroke="#26262b" stroke-width="7"/>
+                  <circle class="gauge-prog" cx="70" cy="70" r="62" fill="none" stroke="#f5f5f7" stroke-width="7"
+                          stroke-linecap="round" transform="rotate(-90 70 70)" data-p="0.41"/>
+                  <text class="gauge-arc-text"><textPath href="#gaugeArc" startOffset="50%" text-anchor="middle">STRATUS</textPath></text>
+                </svg>
+                <div class="gauge-num"><span data-count="41">41</span><small>%</small></div>
+              </div>
             </div>
-            <button class="btn-solid" id="submitTicketBtn">Submit Ticket</button>
-          </div>
+          </section>
 
-          <ul class="item-list" id="ticketList">
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>#GX-765063 Test Support Ticket</strong>
-                <small>29/05/2026 (01:42)</small>
-              </span>
-              <span class="item-side row-end">
-                <span class="pill pill-open">Open</span>
-                <svg class="chev-r muted" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </span>
-            </li>
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>#BYE-859609 Test Support Ticket</strong>
-                <small>29/05/2026 (01:38)</small>
-              </span>
-              <span class="item-side row-end">
-                <span class="pill pill-open">Open</span>
-                <svg class="chev-r muted" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </span>
-            </li>
-            <li class="item-row">
-              <span class="item-ico">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </span>
-              <span class="item-main">
-                <strong>#XTY-112233 Another Support Ticket</strong>
-                <small>29/05/2026 (00:55)</small>
-              </span>
-              <span class="item-side row-end">
-                <span class="pill pill-open">Open</span>
-                <svg class="chev-r muted" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </span>
-            </li>
-          </ul>
+          <!-- Total Cores -->
+          <section class="card">
+            <div class="cores-head">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Total Cores: <strong>109.310</strong></span>
+            </div>
+
+            <div class="core-row">
+              <div class="core-bar"><i data-w="92"></i></div>
+              <span class="core-name"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/></svg>Cumulus</span>
+              <span class="core-val">55.817</span>
+            </div>
+            <div class="core-row">
+              <div class="core-bar"><i data-w="84"></i></div>
+              <span class="core-name"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/></svg>Nimbus</span>
+              <span class="core-val">45.314</span>
+            </div>
+            <div class="core-row">
+              <div class="core-bar"><i data-w="72"></i></div>
+              <span class="core-name"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/></svg>Stratus</span>
+              <span class="core-val">17.314</span>
+            </div>
+          </section>
         </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <span>&copy; 2026 Magengrim Host. Authorized Hostinger Reseller. All rights reserved.</span>
-        <nav aria-label="Footer">
-          <a href="#">Terms of Service</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Contact Us</a>
-        </nav>
-      </footer>
+      </div>
     </main>
   </div>
 

@@ -1,28 +1,36 @@
 # magengrimhost
 
-Client-area dashboard for **Magengrim Host** — an authorized Hostinger reseller.
-Static HTML/CSS/JS, styled in a black & white brand theme.
+**FLUX — Node Dashboard.** A pixel-faithful recreation of the dark FLUX node
+management dashboard: static HTML/CSS/JS, no build step, no dependencies.
 
-## Pages
+## What's on the page
 
-- `index.html` — Client Area dashboard:
-  - Sidebar navigation (Services with submenu, Domains, Invoices, Support Tickets, Account section)
-  - Overview stat cards (Services, Invoices Due, Domains, Support Tickets)
-  - My Services table with sorting, row action menus, pagination
-  - My Invoices and Support Tickets panels
-  - Global search that filters services, invoices and tickets live
-  - Notifications dropdown, user menu, mobile responsive sidebar
+- **Sidebar** — FLUX logo, primary nav (Home, Your Nodes, Network), Ecosystem
+  section (Apps, Marketplace, XDAO), and quick-action tiles (Deploy, WordPress,
+  Flux Drive)
+- **Your Nodes** — rewards/collateral summary with stacked-node emblem, plus
+  node rows (Stratus, Nimbus) with live-style IP status chips and ping/reward
+  meta
+- **Right rail**
+  - *Flux Node Count* — line chart with `14.3K` tooltip, weekday axis (Wed active)
+  - *Resources* — circular gauge (`41%`) with curved `STRATUS` label
+  - *Total Cores* — `109.310` total with per-tier progress bars
+- **Node Utilization** — big-circle marker at `%13.5`, ring stats for
+  CPU / Ram / HDD
+- **Rewards** — Cumulus / Nimbus / Stratus tabs that swap the
+  day / week / month reward figures, plus the Deploy Node CTA
+
+## Design tokens
+
+Monochrome dark theme: near-black page (`#0a0a0b`), dark cards (`#141416`),
+lighter panels (`#1a1a1e`), white accents/progress, green (`#34d399`) used only
+for node status chips.
 
 ## Run locally
-
-No build step required — open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Brand
-
-- Primary: black (`#0a0a0a`) on white — no accent colors.
-- Packages resold: Premium / Business Web Hosting and Cloud Startup (Hostinger lineup).
+Or open `index.html` directly in a browser.
