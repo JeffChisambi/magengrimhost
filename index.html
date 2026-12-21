@@ -37,37 +37,37 @@
       </a>
 
       <nav class="side-nav" aria-label="Primary">
-        <a href="#" class="side-link is-active">
+        <a href="#home" class="side-link is-active" data-view="home">
           <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9.5 21.5v-7h5v7"/></svg>
           <span>Home</span>
         </a>
-        <a href="#" class="side-link">
+        <a href="#nodes" class="side-link" data-view="nodes">
           <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
           <span>Your Nodes</span>
         </a>
-        <a href="#" class="side-link">
+        <a href="#network" class="side-link" data-view="network">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
           <span>Network</span>
         </a>
 
         <p class="side-label">Ecosystem</p>
 
-        <a href="#" class="side-link">
+        <a href="#apps" class="side-link" data-view="apps">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
           <span>Apps</span>
         </a>
-        <a href="#" class="side-link">
+        <a href="#marketplace" class="side-link" data-view="marketplace">
           <svg class="ico" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span>Marketplace</span>
         </a>
-        <a href="#" class="side-link">
+        <a href="#xdao" class="side-link" data-view="xdao">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><circle cx="12" cy="12" r="2.5"/></svg>
           <span>XDAO</span>
         </a>
       </nav>
 
       <div class="side-tiles">
-        <a href="#" class="tile">
+        <a href="#" class="tile" data-open-deploy>
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
           <span>Deploy</span>
         </a>
@@ -84,6 +84,9 @@
 
     <!-- ============ Main ============ -->
     <main class="main">
+
+      <!-- ==================== HOME ==================== -->
+      <section class="view" id="view-home">
       <div class="layout">
 
         <!-- ===== Content column ===== -->
@@ -288,7 +291,7 @@
 
               <div class="reward-cta">
                 <p>Run a node in Flux network</p>
-                <button class="btn-deploy" data-toast="Deploy Node — demo action">
+                <button class="btn-deploy" data-open-deploy>
                   Deploy Node
                   <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
                 </button>
@@ -363,7 +366,591 @@
           </section>
         </div>
       </div>
+      </section><!-- /#view-home -->
+
+      <!-- ==================== YOUR NODES ==================== -->
+      <section class="view" id="view-nodes" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Your Nodes</h1>
+            <p>Manage and monitor your deployed Flux nodes.</p>
+          </div>
+          <button class="btn-deploy inline" data-open-deploy>
+            Deploy Node
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+        </header>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-label">Your Nodes</span>
+            <span class="mini-value">2</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Online</span>
+            <span class="mini-value">2 <small>/ 2</small></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Avg Ping</span>
+            <span class="mini-value">8.1 <small>ms</small></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Total Rewards</span>
+            <span class="mini-value">+730 <small>Flux</small></span>
+          </div>
+        </div>
+
+        <section class="card">
+          <header class="panel-head">
+            <h2>Node List</h2>
+            <span class="panel-sub">2 nodes · updated just now</span>
+          </header>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Node</th>
+                  <th>Tier</th>
+                  <th>IP Address</th>
+                  <th>Ping</th>
+                  <th>Uptime</th>
+                  <th>Rewards</th>
+                  <th>Status</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="cell-strong">Stratus</strong></td>
+                  <td><span class="tier-chip">Stratus</span></td>
+                  <td class="mono">148.113.136.230</td>
+                  <td>8.1 ms</td>
+                  <td>99.98%</td>
+                  <td><strong class="cell-strong">+276 Flux</strong></td>
+                  <td><span class="status-chip"><span class="pulse"></span>Online</span></td>
+                  <td class="right"><button class="ghost-btn" data-toast="Manage Stratus — demo view">Manage</button></td>
+                </tr>
+                <tr>
+                  <td><strong class="cell-strong">Nimbus</strong></td>
+                  <td><span class="tier-chip">Nimbus</span></td>
+                  <td class="mono">167.162.25.187</td>
+                  <td>8.1 ms</td>
+                  <td>99.95%</td>
+                  <td><strong class="cell-strong">+118 Flux</strong></td>
+                  <td><span class="status-chip"><span class="pulse"></span>Online</span></td>
+                  <td class="right"><button class="ghost-btn" data-toast="Manage Nimbus — demo view">Manage</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section><!-- /#view-nodes -->
+
+      <!-- ==================== NETWORK ==================== -->
+      <section class="view" id="view-network" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Flux Network</h1>
+            <p>Live overview of the global Flux compute network.</p>
+          </div>
+        </header>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-label">Total Nodes</span>
+            <span class="mini-value">16.812</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Active Nodes</span>
+            <span class="mini-value">15.940</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Countries</span>
+            <span class="mini-value">74</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Network Cores</span>
+            <span class="mini-value">2.41M</span>
+          </div>
+        </div>
+
+        <div class="network-grid">
+          <section class="card">
+            <header class="panel-head">
+              <h2>Network Growth</h2>
+              <span class="panel-sub">Last 12 months</span>
+            </header>
+            <div class="area-stage">
+              <svg class="area-chart" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.055)" stroke-width="1" vector-effect="non-scaling-stroke">
+                  <line x1="0" y1="44" x2="640" y2="44"/>
+                  <line x1="0" y1="88" x2="640" y2="88"/>
+                  <line x1="0" y1="132" x2="640" y2="132"/>
+                  <line x1="0" y1="176" x2="640" y2="176"/>
+                  <line x1="0" y1="219" x2="640" y2="219"/>
+                </g>
+                <path d="M0,180 C50,176 90,168 130,164 C170,160 210,150 250,146 C290,142 330,128 370,122 C410,116 450,102 490,92 C530,82 570,66 610,58 L640,54 L640,220 L0,220 Z"
+                      fill="url(#areaFill)"/>
+                <path d="M0,180 C50,176 90,168 130,164 C170,160 210,150 250,146 C290,142 330,128 370,122 C410,116 450,102 490,92 C530,82 570,66 610,58 L640,54"
+                      fill="none" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="area-axis">
+                <span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <header class="panel-head">
+              <h2>Top Regions</h2>
+              <span class="panel-sub">Nodes by location</span>
+            </header>
+            <div class="regions">
+              <div class="region">
+                <div class="region-top"><span>Europe</span><strong>38%</strong></div>
+                <div class="region-bar"><i data-w="100"></i></div>
+              </div>
+              <div class="region">
+                <div class="region-top"><span>North America</span><strong>27%</strong></div>
+                <div class="region-bar"><i data-w="71"></i></div>
+              </div>
+              <div class="region">
+                <div class="region-top"><span>Asia</span><strong>21%</strong></div>
+                <div class="region-bar"><i data-w="55"></i></div>
+              </div>
+              <div class="region">
+                <div class="region-top"><span>South America</span><strong>9%</strong></div>
+                <div class="region-bar"><i data-w="24"></i></div>
+              </div>
+              <div class="region">
+                <div class="region-top"><span>Africa</span><strong>5%</strong></div>
+                <div class="region-bar"><i data-w="13"></i></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="health-grid">
+          <div class="health-card">
+            <span class="health-ico">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+            </span>
+            <div><small>FluxOS Version</small><strong>6.2.1</strong></div>
+          </div>
+          <div class="health-card">
+            <span class="health-ico">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            <div><small>Benchmarks Passed</small><strong>99.2%</strong></div>
+          </div>
+          <div class="health-card">
+            <span class="health-ico">
+              <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <div><small>Sync Status</small><strong>Synced</strong></div>
+          </div>
+        </div>
+      </section><!-- /#view-network -->
+
+      <!-- ==================== APPS ==================== -->
+      <section class="view" id="view-apps" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Apps</h1>
+            <p>Deploy FluxOS apps to your nodes in one click.</p>
+          </div>
+        </header>
+
+        <div class="filters">
+          <button class="filter-chip is-active" data-cat="all">All</button>
+          <button class="filter-chip" data-cat="productivity">Productivity</button>
+          <button class="filter-chip" data-cat="network">Network</button>
+          <button class="filter-chip" data-cat="monitoring">Monitoring</button>
+          <button class="filter-chip" data-cat="security">Security</button>
+          <button class="filter-chip" data-cat="storage">Storage</button>
+          <button class="filter-chip" data-cat="social">Social</button>
+          <button class="filter-chip" data-cat="smarthome">Smart Home</button>
+        </div>
+
+        <div class="card-grid" id="appGrid">
+          <article class="app-card" data-cat="productivity">
+            <div class="app-top">
+              <span class="app-icon">NC</span>
+              <div class="app-info">
+                <h4>Nextcloud</h4>
+                <p>File sync and collaboration suite.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Productivity</span>
+              <button class="mini-btn" data-toast="Deploying Nextcloud — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="smarthome">
+            <div class="app-top">
+              <span class="app-icon">HA</span>
+              <div class="app-info">
+                <h4>Home Assistant</h4>
+                <p>Open-source home automation hub.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Smart Home</span>
+              <button class="mini-btn" data-toast="Deploying Home Assistant — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="network">
+            <div class="app-top">
+              <span class="app-icon">PH</span>
+              <div class="app-info">
+                <h4>Pi-hole</h4>
+                <p>Network-wide ad blocking DNS.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Network</span>
+              <button class="mini-btn" data-toast="Deploying Pi-hole — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="monitoring">
+            <div class="app-top">
+              <span class="app-icon">UK</span>
+              <div class="app-info">
+                <h4>Uptime Kuma</h4>
+                <p>Self-hosted uptime monitoring.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Monitoring</span>
+              <button class="mini-btn" data-toast="Deploying Uptime Kuma — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="security">
+            <div class="app-top">
+              <span class="app-icon">VW</span>
+              <div class="app-info">
+                <h4>Vaultwarden</h4>
+                <p>Lightweight password manager.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Security</span>
+              <button class="mini-btn" data-toast="Deploying Vaultwarden — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="monitoring">
+            <div class="app-top">
+              <span class="app-icon">PR</span>
+              <div class="app-info">
+                <h4>Prometheus</h4>
+                <p>Metrics collection and alerting.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Monitoring</span>
+              <button class="mini-btn" data-toast="Deploying Prometheus — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="storage">
+            <div class="app-top">
+              <span class="app-icon">SY</span>
+              <div class="app-info">
+                <h4>Syncthing</h4>
+                <p>Peer-to-peer continuous sync.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Storage</span>
+              <button class="mini-btn" data-toast="Deploying Syncthing — demo">Deploy</button>
+            </div>
+          </article>
+
+          <article class="app-card" data-cat="social">
+            <div class="app-top">
+              <span class="app-icon">MA</span>
+              <div class="app-info">
+                <h4>Mastodon</h4>
+                <p>Decentralized social network.</p>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="tag">Social</span>
+              <button class="mini-btn" data-toast="Deploying Mastodon — demo">Deploy</button>
+            </div>
+          </article>
+        </div>
+      </section><!-- /#view-apps -->
+
+      <!-- ==================== MARKETPLACE ==================== -->
+      <section class="view" id="view-marketplace" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Marketplace</h1>
+            <p>Resources and templates from the Flux ecosystem.</p>
+          </div>
+        </header>
+
+        <div class="card-grid">
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">NB</span>
+              <div class="app-info">
+                <h4>Node Bootstrap</h4>
+                <small>by FluxLabs</small>
+              </div>
+            </div>
+            <p class="market-desc">One-command provisioning templates for new nodes.</p>
+            <div class="market-foot">
+              <span class="price">Free</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.9</span>
+              <button class="mini-btn" data-toast="Node Bootstrap added — demo">Get</button>
+            </div>
+          </article>
+
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">SM</span>
+              <div class="app-info">
+                <h4>Snapshot Manager</h4>
+                <small>by NodeOps</small>
+              </div>
+            </div>
+            <p class="market-desc">Automated snapshot scheduling and restore.</p>
+            <div class="market-foot">
+              <span class="price">2.50 Flux / mo</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.7</span>
+              <button class="mini-btn" data-toast="Snapshot Manager added — demo">Get</button>
+            </div>
+          </article>
+
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">MP</span>
+              <div class="app-info">
+                <h4>Metrics Pack</h4>
+                <small>by ObserveIT</small>
+              </div>
+            </div>
+            <p class="market-desc">Grafana dashboards tuned for Flux nodes.</p>
+            <div class="market-foot">
+              <span class="price">1.20 Flux / mo</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.8</span>
+              <button class="mini-btn" data-toast="Metrics Pack added — demo">Get</button>
+            </div>
+          </article>
+
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">CP</span>
+              <div class="app-info">
+                <h4>CLI Pro</h4>
+                <small>by DevDAO</small>
+              </div>
+            </div>
+            <p class="market-desc">Advanced FluxOS command-line toolkit.</p>
+            <div class="market-foot">
+              <span class="price">4.00 Flux / mo</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.6</span>
+              <button class="mini-btn" data-toast="CLI Pro added — demo">Get</button>
+            </div>
+          </article>
+
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">BV</span>
+              <div class="app-info">
+                <h4>Backup Vault</h4>
+                <small>by SafeNode</small>
+              </div>
+            </div>
+            <p class="market-desc">Encrypted off-site backups for node data.</p>
+            <div class="market-foot">
+              <span class="price">3.10 Flux / mo</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.9</span>
+              <button class="mini-btn" data-toast="Backup Vault added — demo">Get</button>
+            </div>
+          </article>
+
+          <article class="market-card">
+            <div class="market-top">
+              <span class="app-icon">RK</span>
+              <div class="app-info">
+                <h4>Relay Kit</h4>
+                <small>by NetMesh</small>
+              </div>
+            </div>
+            <p class="market-desc">Private relay endpoints for your apps.</p>
+            <div class="market-foot">
+              <span class="price">Free</span>
+              <span class="rating"><svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>4.5</span>
+              <button class="mini-btn" data-toast="Relay Kit added — demo">Get</button>
+            </div>
+          </article>
+        </div>
+      </section><!-- /#view-marketplace -->
+
+      <!-- ==================== XDAO ==================== -->
+      <section class="view" id="view-xdao" hidden>
+        <header class="page-head">
+          <div>
+            <h1>XDAO</h1>
+            <p>Community governance proposals.</p>
+          </div>
+        </header>
+
+        <div class="proposals">
+          <article class="card proposal">
+            <div class="prop-top">
+              <div>
+                <h3>Increase benchmark timeout for slow regions</h3>
+                <p class="prop-meta">Proposed by nodeops.flux · Ends in 4 days</p>
+              </div>
+              <span class="state-chip is-live">Active</span>
+            </div>
+            <p class="prop-desc">
+              Raise the benchmark timeout from 30s to 45s for nodes in high-latency regions
+              so honest nodes are not penalized by transient network conditions.
+            </p>
+            <div class="vote-block">
+              <div class="vote-top">
+                <span>For <strong>68%</strong></span>
+                <span>Against <strong>32%</strong></span>
+              </div>
+              <div class="vote-bar">
+                <i class="for" style="width:68%"></i>
+                <i class="against" style="width:32%"></i>
+              </div>
+              <div class="vote-foot">
+                <span class="votes">1.240 for · 584 against</span>
+                <span class="vote-actions">
+                  <button class="ghost-btn" data-toast="Vote FOR recorded — demo">Vote For</button>
+                  <button class="ghost-btn" data-toast="Vote AGAINST recorded — demo">Vote Against</button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proposal">
+            <div class="prop-top">
+              <div>
+                <h3>Treasury grant: FluxOS mobile companion</h3>
+                <p class="prop-meta">Proposed by devdao · Ends in 9 days</p>
+              </div>
+              <span class="state-chip is-live">Active</span>
+            </div>
+            <p class="prop-desc">
+              Allocate 120.000 Flux from the treasury to fund an official mobile companion
+              app for node monitoring and app management.
+            </p>
+            <div class="vote-block">
+              <div class="vote-top">
+                <span>For <strong>54%</strong></span>
+                <span>Against <strong>46%</strong></span>
+              </div>
+              <div class="vote-bar">
+                <i class="for" style="width:54%"></i>
+                <i class="against" style="width:46%"></i>
+              </div>
+              <div class="vote-foot">
+                <span class="votes">892 for · 756 against</span>
+                <span class="vote-actions">
+                  <button class="ghost-btn" data-toast="Vote FOR recorded — demo">Vote For</button>
+                  <button class="ghost-btn" data-toast="Vote AGAINST recorded — demo">Vote Against</button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proposal">
+            <div class="prop-top">
+              <div>
+                <h3>Reduce proposal quorum to 800 FLUX</h3>
+                <p class="prop-meta">Proposed by community.flux · Closed 3 days ago</p>
+              </div>
+              <span class="state-chip is-passed">Passed</span>
+            </div>
+            <p class="prop-desc">
+              Lower the minimum quorum required for a proposal to be considered valid,
+              encouraging broader participation from smaller node operators.
+            </p>
+            <div class="vote-block">
+              <div class="vote-top">
+                <span>For <strong>71%</strong></span>
+                <span>Against <strong>29%</strong></span>
+              </div>
+              <div class="vote-bar">
+                <i class="for" style="width:71%"></i>
+                <i class="against" style="width:29%"></i>
+              </div>
+              <div class="vote-foot">
+                <span class="votes">1.506 for · 617 against · final</span>
+                <span class="vote-actions">
+                  <button class="ghost-btn" disabled>Results</button>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section><!-- /#view-xdao -->
+
     </main>
+  </div>
+
+  <!-- Deploy modal -->
+  <div class="modal-overlay" id="deployModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deployTitle">
+      <header class="modal-head">
+        <div>
+          <h3 id="deployTitle">Deploy Node</h3>
+          <p>Choose a tier to spin up a new Flux node.</p>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      </header>
+
+      <div class="tiers">
+        <button class="tier is-sel" data-tier="Cumulus">
+          <span class="tier-radio"></span>
+          <span class="tier-info">
+            <strong>Cumulus</strong>
+            <small>2 cores · 4GB RAM · 80GB SSD</small>
+          </span>
+          <span class="tier-cost">1.000 <i>Flux</i></span>
+        </button>
+        <button class="tier" data-tier="Nimbus">
+          <span class="tier-radio"></span>
+          <span class="tier-info">
+            <strong>Nimbus</strong>
+            <small>4 cores · 8GB RAM · 160GB SSD</small>
+          </span>
+          <span class="tier-cost">10.000 <i>Flux</i></span>
+        </button>
+        <button class="tier" data-tier="Stratus">
+          <span class="tier-radio"></span>
+          <span class="tier-info">
+            <strong>Stratus</strong>
+            <small>8 cores · 32GB RAM · 320GB SSD</small>
+          </span>
+          <span class="tier-cost">40.000 <i>Flux</i></span>
+        </button>
+      </div>
+
+      <footer class="modal-foot">
+        <button class="ghost-btn wide" data-close-modal>Cancel</button>
+        <button class="btn-deploy modal-confirm">Confirm Deploy</button>
+      </footer>
+    </div>
   </div>
 
   <!-- Toast -->

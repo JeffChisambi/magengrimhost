@@ -24,6 +24,45 @@
     }, 2400);
   }
 
+  /* ---------- View switching (sidebar nav) ---------- */
+  const VIEW_TITLES = {
+    home: "Home",
+    nodes: "Your Nodes",
+    network: "Flux Network",
+    apps: "Apps",
+    marketplace: "Marketplace",
+    xdao: "XDAO",
+  };
+
+  function switchView(name, pushHash) {
+    if (!VIEW_TITLES[name]) name = "home";
+
+    $$(".view").forEach((v) => {
+      v.hidden = v.id !== "view-" + name;
+    });
+    $$(".side-link").forEach((l) => {
+      l.classList.toggle("is-active", l.dataset.view === name);
+    });
+
+    document.title = "FLUX — " + VIEW_TITLES[name];
+    if (pushHash !== false) {
+      try { history.replaceState(null, "", "#" + name); } catch (e) { /* ignore */ }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $$(".side-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchView(link.dataset.view);
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    switchView(location.hash.replace("#", ""), false);
+  });
+
+  /* ---------- Generic toast actions ---------- */
   $$("[data-toast]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
@@ -31,26 +70,63 @@
     });
   });
 
-  /* ---------- Sidebar nav active state ---------- */
-  $$(".side-link").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      $$(".side-link").forEach((l) => l.classList.remove("is-active"));
-      link.classList.add("is-active");
-      const label = link.querySelector("span");
-      if (label) toast(`${label.textContent} — demo view`);
-    });
-  });
-
+  /* ---------- Sidebar tiles ---------- */
   $$(".tile").forEach((tile) => {
     tile.addEventListener("click", (e) => {
       e.preventDefault();
+      if (tile.hasAttribute("data-open-deploy")) return; // handled below
       const label = tile.querySelector("span");
       if (label) toast(`${label.textContent} — demo action`);
     });
   });
 
-  /* ---------- Rewards tabs ---------- */
+  /* ---------- Deploy modal ---------- */
+  const modal = $("#deployModal");
+  let selectedTier = "Cumulus";
+
+  function openModal() {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  $$("[data-open-deploy]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  $$("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", closeModal);
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  $$(".tier").forEach((tier) => {
+    tier.addEventListener("click", () => {
+      $$(".tier").forEach((t) => t.classList.remove("is-sel"));
+      tier.classList.add("is-sel");
+      selectedTier = tier.dataset.tier;
+    });
+  });
+
+  $(".modal-confirm").addEventListener("click", () => {
+    closeModal();
+    toast(`${selectedTier} node deployment queued — demo`);
+  });
+
+  /* ---------- Rewards tabs (home) ---------- */
   const REWARDS = {
     cumulus: {
       "day-flux": "0.37 Flux", "day-token": "+ 0.26 Flux Tokens",
@@ -87,12 +163,24 @@
     });
   });
 
+  /* ---------- Apps category filter ---------- */
+  $$(".filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $$(".filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      const cat = chip.dataset.cat;
+      $$("#appGrid .app-card").forEach((card) => {
+        card.hidden = !(cat === "all" || card.dataset.cat === cat);
+      });
+    });
+  });
+
   /* ---------- Count-up numbers ---------- */
   function countUp(el, target, prefix, decimals, duration) {
     const start = performance.now();
     function frame(now) {
       const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3);
       const val = target * eased;
       el.textContent = (prefix || "") + val.toFixed(decimals);
       if (t < 1) requestAnimationFrame(frame);
@@ -115,7 +203,7 @@
       c.style.strokeDashoffset = String(C * (1 - p));
     });
 
-    $$(".core-bar i").forEach((bar) => {
+    $$(".core-bar i, .region-bar i").forEach((bar) => {
       bar.style.width = (bar.dataset.w || "0") + "%";
     });
 
@@ -123,7 +211,6 @@
       const target = parseFloat(el.dataset.count);
       const prefix = el.dataset.prefix || "";
       const decimals = target % 1 !== 0 ? 1 : 0;
-      // start from 0 for the animation
       el.textContent = prefix + (0).toFixed(decimals);
       countUp(el, target, prefix, decimals, 1100);
     });
@@ -148,7 +235,7 @@
     animateProgress();
   }
 
-  /* ---------- Chart day hover (subtle) ---------- */
+  /* ---------- Chart day click (home) ---------- */
   $$(".days span").forEach((day) => {
     day.style.cursor = "pointer";
     day.addEventListener("click", () => {
@@ -157,4 +244,8 @@
       toast(`Node count for ${day.textContent} — demo`);
     });
   });
+
+  /* ---------- Deep link on load ---------- */
+  const initial = location.hash.replace("#", "");
+  if (initial && VIEW_TITLES[initial]) switchView(initial, false);
 })();

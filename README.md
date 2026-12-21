@@ -5,7 +5,24 @@ management dashboard: static HTML/CSS/JS, no build step, no dependencies.
 
 ## What's on the page
 
-- **Sidebar** — FLUX logo, primary nav (Home, Your Nodes, Network), Ecosystem
+Six switchable views (sidebar nav + deep-linkable via `#home`, `#nodes`,
+`#network`, `#apps`, `#marketplace`, `#xdao`):
+
+- **Home** — the main dashboard (see below)
+- **Your Nodes** — mini-stats plus a dark data table (tier, IP, ping, uptime,
+  rewards, status, manage actions)
+- **Flux Network** — global stats, 12-month growth area chart, top-regions
+  bars, and network health cards
+- **Apps** — deployable FluxOS app catalog with category filtering
+- **Marketplace** — ecosystem templates with pricing and ratings
+- **XDAO** — governance proposals with For/Against vote bars and voting
+
+A **Deploy Node modal** (tier picker: Cumulus / Nimbus / Stratus) opens from
+every Deploy button, the sidebar Deploy tile, and the rewards CTA.
+
+### Sidebar
+
+- FLUX logo, primary nav (Home, Your Nodes, Network), Ecosystem
   section (Apps, Marketplace, XDAO), and quick-action tiles (Deploy, WordPress,
   Flux Drive)
 - **Your Nodes** — rewards/collateral summary with stacked-node emblem, plus
