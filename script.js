@@ -33,11 +33,48 @@
     if (e.key === "Escape") closeSidebar();
   });
 
+  /* ---------- Collapsible icon rail ---------- */
+  const railToggle = $("#railToggle");
+  const mobileMQ = window.matchMedia("(max-width: 960px)");
+  const RAIL_KEY = "magengrim-rail";
+
+  function applyRail(on, persist) {
+    document.body.classList.toggle("rail-mode", on);
+    if (persist) {
+      try { localStorage.setItem(RAIL_KEY, on ? "1" : "0"); } catch (err) { /* ignore */ }
+    }
+  }
+
+  function syncRailForViewport() {
+    let stored = "0";
+    try { stored = localStorage.getItem(RAIL_KEY) || "0"; } catch (err) { /* ignore */ }
+    applyRail(!mobileMQ.matches && stored === "1", false);
+  }
+
+  railToggle.addEventListener("click", () => {
+    if (mobileMQ.matches) {
+      closeSidebar(); // in drawer mode the header button acts as close
+      return;
+    }
+    applyRail(!document.body.classList.contains("rail-mode"), true);
+  });
+
+  if (typeof mobileMQ.addEventListener === "function") {
+    mobileMQ.addEventListener("change", syncRailForViewport);
+  } else if (typeof mobileMQ.addListener === "function") {
+    mobileMQ.addListener(syncRailForViewport);
+  }
+  syncRailForViewport();
+
   /* ---------- Services submenu ---------- */
   const servicesToggle = $("#servicesToggle");
   const servicesSub = $("#servicesSub");
 
   servicesToggle.addEventListener("click", () => {
+    // clicking Services while collapsed expands the rail first
+    if (document.body.classList.contains("rail-mode")) {
+      applyRail(false, true);
+    }
     const open = servicesSub.classList.toggle("is-open");
     servicesToggle.classList.toggle("is-open", open);
     servicesToggle.setAttribute("aria-expanded", String(open));

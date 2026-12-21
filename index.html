@@ -27,21 +27,28 @@
           <span class="brand-name">Magengrim<span class="brand-dot">.</span></span>
           <span class="brand-tag">Authorized Hostinger Reseller</span>
         </span>
+        <button class="rail-toggle" id="railToggle" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24"><polyline points="10 6 4 12 10 18"/><polyline points="14 6 20 12 14 18"/></svg>
+        </button>
         <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
       </div>
 
-      <a href="#" class="btn-client-area">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        Client Area
-      </a>
-
       <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-item is-active" aria-current="page">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+              <span class="nav-txt">Client Area</span>
+            </a>
+          </li>
+        </ul>
+
         <p class="nav-label">Main</p>
         <ul class="nav-list">
           <li>
             <button class="nav-item has-sub" id="servicesToggle" aria-expanded="false">
               <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-              Services
+              <span class="nav-txt">Services</span>
               <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <ul class="subnav" id="servicesSub">
@@ -53,19 +60,19 @@
           <li>
             <a href="#" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              Domains
+              <span class="nav-txt">Domains</span>
             </a>
           </li>
           <li>
             <a href="#invoices" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-              Invoices
+              <span class="nav-txt">Invoices</span>
             </a>
           </li>
           <li>
             <a href="#tickets" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Support Tickets
+              <span class="nav-txt">Support Tickets</span>
             </a>
           </li>
         </ul>
@@ -75,29 +82,31 @@
           <li>
             <a href="#" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              Account Details
+              <span class="nav-txt">Account Details</span>
             </a>
           </li>
           <li>
             <a href="#" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Security
+              <span class="nav-txt">Security</span>
             </a>
           </li>
           <li>
             <a href="#" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              Billing
+              <span class="nav-txt">Billing</span>
             </a>
           </li>
           <li>
             <a href="#" class="nav-item">
               <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Affiliates
+              <span class="nav-txt">Affiliates</span>
             </a>
           </li>
         </ul>
       </nav>
+
+      <div class="sidebar-bottom">
 
       <!-- Help card -->
       <div class="help-card">
@@ -162,6 +171,7 @@
           </div>
         </div>
       </div>
+      </div><!-- /.sidebar-bottom -->
     </aside>
 
     <!-- ============ Main ============ -->
